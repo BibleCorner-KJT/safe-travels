@@ -531,7 +531,11 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
 
   /// Never says that the sky is empty before somebody has answered.
   String get _state {
-    if (seen.isNotEmpty) return tr('{0} planes in your sky', [seen.length]);
+    if (seen.isNotEmpty) {
+      return Platform.isAndroid && !mine && widget.when == null
+          ? tr('{0} planes over {1}', [seen.length, offline.cityNear(me) ?? tr('the middle of your map')])
+          : tr('{0} planes in your sky', [seen.length]);
+    }
     final a = _answered;
     if (widget.when != null || a != null && DateTime.now().difference(a).inSeconds < 25) return tr('No plane in your sky right now');
     return _fails > 1 || a != null ? tr('No answer yet. Trying again.') : tr('Looking for planes');
@@ -650,6 +654,9 @@ class _SkyPainter extends CustomPainter {
     final p0 = spot(Vec.at(d.azimuth, painted ? 4.6 : 1.5));
     if (p0 != null && Rect.fromLTRB(20, 130, z.width - 20, z.height - 110).contains(p0)) return;
     var to = Offset(d.dot(s.gaze.right), -d.dot(s.gaze.up));
+    // Behind the person the shortest way would lead over the head; people turn.
+    final side = (d.azimuth - s.gaze.ahead.azimuth + 540) % 360 - 180;
+    if (side.abs() > 60 && s.gaze.up.u > .5) to = Offset(side.sign, 0);
     to = to.distance < .01 ? const Offset(1, 0) : to / to.distance;
     const gold = Color(0xFFFFD27A);
     final l = _text('$name, ${distText(km)}', 14, 700, gold);
