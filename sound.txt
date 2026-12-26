@@ -1,0 +1,112 @@
+== games
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@1e91dd6 -- pack: today.knowingjesus.safe_travels -- client: android.media.AudioManager@42508e2gi@d45d473 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10141 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:36
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+== sailing
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@1e91dd6 -- pack: today.knowingjesus.safe_travels -- client: android.media.AudioManager@42508e2gi@d45d473 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10141 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:36
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+== tower
+Audio Focus stack entries (last is top of stack):
+  source:android.os.BinderProxy@1e91dd6 -- pack: today.knowingjesus.safe_travels -- client: android.media.AudioManager@42508e2gi@d45d473 -- gain: GAIN_TRANSIENT -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10141 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0x800 tags= bundle=null -- sdk:36
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+== chess
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+  2466  10141  today.knowingjesus.safe_travels
+       97    1    2466  10141  today.knowingjesus.safe_travels
+      105    1    2466  10141  today.knowingjesus.safe_travels
+      129    1    2466  10141  today.knowingjesus.safe_travels
+      137    1    2466  10141  today.knowingjesus.safe_travels
+  Standby: yes
+  Total writes: 6710
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect   Latency
+       S     61     no   2466     137      21 S  0x600 00000001 00000001  45741  3   e  4   -36  -3.1  -3.1     0  0000D90E  18522       0 f         0        0      false   59.51 k
+       S     56     no   2466      97      16 S  0x600 00000001 00000001  44100  3   e  4   -37  -4.4  -4.4     0  0000BD7E  48510       0 f         0        0      false   78.99 k
+       S     57     no   2466     105      17 S  0x600 00000001 00000001  22050  3   e  4   -43  -inf  -inf     0  0008F9E8 264600  99999999 f         0        0      false   77.21 k
+       S     60     no   2466     129      20 S  0x600 00000001 00000001  22050  3   e  4  -inf  -inf  -inf     0  0008E856 176400  99999999 f         0        0      false   67.43 k
+   12-26 17:52:03.379 AT::add       (0x7a015d3336e0)    S     56     no   2466      97      16 A  0x000 00000001 00000001  44100  3   e  4  -inf  -4.4  -4.4     0  00000000  48510   48510 F         0        0      false       new
+   12-26 17:52:04.610 AT::remove    (0x7a015d3336e0)    S     56     no   2466      97      16 S  0x600 00000001 00000001  44100  3   e  4   -37  -4.4  -4.4     0  0000BD7E  48510       0 f         0        0      false   78.99 k
+   12-26 17:52:28.923 AT::add       (0x7a015d333d50)    S     57     no   2466     105      17 A  0x000 00000001 00000001  22050  3   e  4  -inf   -10   -10     0  00000000 264600  264600 F         0        0      false       new
+   12-26 17:52:28.926 AT::add       (0x7a015d32f680)    S     58     no   2466     113      18 A  0x000 00000001 00000001  22050  3   e  4  -inf   -18   -18     0  00000000 220500  220500 F         0        0      false       new
+   12-26 17:52:32.533 AT::add       (0x7a015d331d20)    S     59     no   2466     121      19 A  0x000 00000001 00000001  18778  3   e  4  -inf    -6    -6     0  00000000  33075   33075 F         0        0      false       new
+   12-26 17:52:34.430 AT::remove    (0x7a015d331d20)    S     59     no   2466     121      19 S  0x601 00000001 00000001  18778  3   e  4   -39    -6    -6     0  00008133  33075       0 f         0        0      false   90.40 k
+   12-26 17:52:40.753 AT::add       (0x7a015d331d20)    S     59     no   2466     121      19 A  0x201 00000001 00000001  19126  3   e  4   -39    -6    -6     0  00008133  33075       0 F         0        0      false   90.40 k
+   12-26 17:52:42.590 AT::remove    (0x7a015d331d20)    S     59     no   2466     121      19 S  0x600 00000001 00000001  19126  3   e  4   -39    -6    -6     0  00010266  33075       0 f         0        0      false   90.34 k
+   12-26 17:52:46.429 AT::add       (0x7a015d331d20)    S     59     no   2466     121      19 A  0x200 00000001 00000001  20615  3   e  4   -39    -6    -6     0  00010266  33075       0 F         0        0      false   90.34 k
+   12-26 17:52:48.169 AT::remove    (0x7a015d331d20)    S     59     no   2466     121      19 S  0x601 00000001 00000001  20615  3   e  4   -39    -6    -6     0  00018399  33075       0 f         0        0      false   90.39 k
+   12-26 17:52:52.185 AT::add       (0x7a015d331d20)    S     59     no   2466     121      19 A  0x201 00000001 00000001  22698  3   e  4   -39    -6    -6     0  00018399  33075       0 F         0        0      false   90.39 k
+   12-26 17:52:53.809 AT::remove    (0x7a015d331d20)    S     59     no   2466     121      19 S  0x600 00000001 00000001  22698  3   e  4   -39    -6    -6     0  000204CC  33075       0 f         0        0      false   45.16 k
+   12-26 17:52:55.816 AT::remove    (0x7a015d333d50)    S     57     no   2466     105      17 S  0x600 00000001 00000001  22050  3   e  4   -43  -inf  -inf     0  0008F9E8 264600  99999999 f         0        0      false   77.21 k
+   12-26 17:52:55.835 AT::remove    (0x7a015d32f680)    S     58     no   2466     113      18 S  0x600 00000001 00000001  22050  3   e  4  -inf  -inf  -inf     0  0008FBDC 220500  99999999 f         0        0      false   56.76 k
+   12-26 17:53:20.814 AT::add       (0x7a015d3350a0)    S     60     no   2466     129      20 A  0x000 00000001 00000001  22050  3   e  4  -inf   -22   -22     0  00000000 176400  176400 F         0        0      false       new
+   12-26 17:53:20.818 removeTrack_l (0x7a015d32f680)    S     58     no   2466     113      18 T  0x600 00000001 00000001  22050  3   e  4  -inf  -inf  -inf     0  0008FBDC 220500  99999999 f         0        0      false   56.76 k
+   12-26 17:53:22.016 AT::add       (0x7a015d32f680)    S     61     no   2466     137      21 A  0x000 00000001 00000001  44582  3   e  4  -inf  -3.1  -3.1     0  00000000  18522   18522 F         0        0      false       new
+   12-26 17:53:22.030 removeTrack_l (0x7a015d331d20)    S     59     no   2466     121      19 T  0x600 00000001 00000001  22698  3   e  4   -39    -6    -6     0  000204CC  33075       0 f         0        0      false   45.16 k
+== app left
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+== app back
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+== games closed
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+12-26 17:52:03.379  2466  2466 D safe_travels: sound bread, voice 1
+12-26 17:52:03.474  2466  2466 I safe_travels: sounds ready: 20
+12-26 17:52:28.924  2466  2466 I safe_travels: sound sea goes on, voice 2
+12-26 17:52:28.926  2466  2466 I safe_travels: sound wind goes on, voice 3
+12-26 17:52:32.534  2466  2466 D safe_travels: sound creak, voice 4
+12-26 17:52:40.753  2466  2466 D safe_travels: sound creak, voice 5
+12-26 17:52:46.430  2466  2466 D safe_travels: sound creak, voice 6
+12-26 17:52:52.188  2466  2466 D safe_travels: sound creak, voice 7
+12-26 17:53:20.818  2466  2466 I safe_travels: sound jet goes on, voice 8
+12-26 17:53:22.036  2466  2466 D safe_travels: sound call, voice 9
+12-26 17:53:34.634  2466  2466 D safe_travels: sound call, voice 10
+12-26 17:53:44.205  2466  2466 D safe_travels: sound call, voice 11

@@ -1,0 +1,8 @@
+I: today.knowingjesus.SafeTravels:3: cid-maybe-not-rdns today.knowingjesus.SafeTravels
+   The component ID might not follow the reverse domain-name schema (the TLD used by it is not
+   known to the validator).
+
+P: today.knowingjesus.SafeTravels:3: cid-contains-uppercase-letter today.knowingjesus.SafeTravels
+   The component ID should only contain lowercase characters.
+
+✔ Validation was successful: infos: 1, pedantic: 1

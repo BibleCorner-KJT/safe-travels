@@ -1,0 +1,8 @@
+Active Camera Clients:
+[
+(Camera ID: 1, Cost: 100, PID: 2466, Score: 0, State: 2User Id: 0, Client Package Name: today.knowingjesus.safe_travels, Conflicting Client Devices: {})
+]
+Active Camera Clients:
+[]
+Allowed user IDs: 0
+

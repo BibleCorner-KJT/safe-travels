@@ -1,0 +1,81 @@
+12-26 17:59:26.582  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:1f4ae199: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:59:26.594  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:76c9cc41: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 17:59:26.640   507   784 D CoreBackPreview: Window{121787 u0 today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d489e80, mPriority=0, mIsAnimationCallback=false}
+12-26 17:59:26.787   507  4695 I ImeTracker: today.knowingjesus.safe_travels:1f4ae199: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-26 17:59:26.824  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:76c9cc41: onShown
+12-26 17:59:34.972  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:b42e54b3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 17:59:35.019   507  1495 D CoreBackPreview: Window{121787 u0 today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cea49d6, mPriority=0, mIsAnimationCallback=false}
+12-26 17:59:35.148  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:2028ce48: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 17:59:35.151   507   522 I ImeTracker: today.knowingjesus.safe_travels:2028ce48: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 17:59:35.153  2466  2466 I ImeTracker: today.knowingjesus.safe_travels:b42e54b3: onHidden
+12-26 17:59:37.077  2466  2466 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@today.knowingjesus.safe_travels>
+12-26 17:59:38.995  5714  5714 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 17:59:38.998  5714  5714 I AndroidRuntime: Using default boot image
+12-26 17:59:38.998  5714  5714 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:59:39.073  5714  5714 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:59:40.134  5714  5714 D AndroidRuntime: Shutting down VM
+12-26 17:59:45.363  2466  2466 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@today.knowingjesus.safe_travels>
+12-26 17:59:49.313  5757  5757 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 17:59:49.315  5757  5757 I AndroidRuntime: Using default boot image
+12-26 17:59:49.315  5757  5757 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:59:49.405  5757  5757 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:59:50.465  5757  5757 D AndroidRuntime: Shutting down VM
+12-26 17:59:56.369  5774  5774 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 17:59:56.372  5774  5774 I AndroidRuntime: Using default boot image
+12-26 17:59:56.372  5774  5774 I AndroidRuntime: Leaving lock profiling enabled
+12-26 17:59:56.447  5774  5774 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 17:59:57.520  5774  5774 D AndroidRuntime: Shutting down VM
+12-26 18:00:03.634  5795  5795 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:00:03.637  5795  5795 I AndroidRuntime: Using default boot image
+12-26 18:00:03.637  5795  5795 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:00:03.719  5795  5795 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:00:04.789  5795  5795 D AndroidRuntime: Shutting down VM
+12-26 18:00:11.119  5819  5819 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:00:11.122  5819  5819 I AndroidRuntime: Using default boot image
+12-26 18:00:11.122  5819  5819 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:00:11.200  5819  5819 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:00:12.293  5819  5819 D AndroidRuntime: Shutting down VM
+12-26 18:00:34.060   507  1506 I ActivityManager: Force stopping today.knowingjesus.safe_travels appid=10141 user=0: from pid 5909
+12-26 18:00:34.062   507  1506 I ActivityManager: Killing 2466:today.knowingjesus.safe_travels/u0a141 (adj 0): stop today.knowingjesus.safe_travels due to from pid 5909
+12-26 18:00:34.062   507  1506 W ActivityTaskManager: Force removing ActivityRecord{fa8e3ec u0 today.knowingjesus.safe_travels/.MainActivity t10 f}}: app died, no saved state
+12-26 18:00:34.064   795   827 V WindowManagerShell: Transition requested: android.os.BinderProxy@b7daca5 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.SEND dat=content://media/... typ=image/png flg=0x10000001 cmp=today.knowingjesus.safe_travels/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity} numActivities=0 lastActiveTime=720604 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@bbaf87a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:00:34.088  1006  1006 D CarrierSvcBindHelper: onHandleForceStop: [today.knowingjesus.safe_travels]
+12-26 18:00:34.186   507   525 V WindowManager: Sent Transition #24 createdAt=12-26 18:00:34.062 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.SEND dat=content://media/... typ=image/png flg=0x10000001 cmp=today.knowingjesus.safe_travels/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity} numActivities=0 lastActiveTime=720604 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{49a6bab Task{4e323b5 #10 type=standard I=today.knowingjesus.safe_travels/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:00:34.188   507   525 V WindowManager:     info={id=24 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{49a6bab Task{4e323b5 #10 type=standard I=today.knowingjesus.safe_travels/.MainActivity}}} m=CLOSE f=NONE leash=Surface(name=Task=10)/@0x3e56425 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{dd0ab47 Task{c00381a #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xdcb5f0b sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{5d5b120 token=android.os.Binder@1301f6d})/@0xd3c4720 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-26 18:00:34.198   507  1506 V ActivityManager: Got obituary of 2466:today.knowingjesus.safe_travels
+12-26 18:00:34.205   507   521 I WindowManager: WIN DEATH: Window{121787 u0 today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity}
+12-26 18:00:34.206   507   521 W InputManager-JNI: Input channel object '121787 today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 18:00:34.207   507  4509 I ImeTracker: today.knowingjesus.safe_travels:5b66d12e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-26 18:00:34.208   507  4509 I ImeTracker: today.knowingjesus.safe_travels:5b66d12e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:00:34.212   507   521 W WindowManager: Exception thrown during dispatchAppVisibility Window{121787 u0 today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.MainActivity EXITING}
+12-26 18:00:34.254   507  5916 I ActivityManager: Background started FGS: Allowed [callingPackage: com.android.shell; callingUid: 0; uidState: NONE; uidBFSL: n/a; intent: Intent { cmp=today.knowingjesus.safe_travels/.FlightWatch (has extras) }; code:SYSTEM_UID; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-26 18:00:34.272   507   536 I ActivityManager: Start proc 5922:today.knowingjesus.safe_travels/u0a141 for service {today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.FlightWatch}
+12-26 18:00:34.370  5922  5922 I us.safe_travels: Using CollectorTypeCC GC.
+12-26 18:00:34.371  5922  5922 W us.safe_travels: Unexpected CPU variant for x86: x86_64.
+12-26 18:00:34.371  5922  5922 W us.safe_travels: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 18:00:34.373  5922  5922 E us.safe_travels: Not starting debugger since process cannot load the jdwp agent.
+12-26 18:00:34.397  5922  5922 D nativeloader: Configuring clns-6 for other apk /data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/lib/x86_64:/data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/today.knowingjesus.safe_travels
+12-26 18:00:34.404  5922  5922 V GraphicsEnvironment: ANGLE GameManagerService for today.knowingjesus.safe_travels: false
+12-26 18:00:34.404  5922  5922 V GraphicsEnvironment: today.knowingjesus.safe_travels is not listed in per-application setting
+12-26 18:00:40.423  5922  5945 D ProfileInstaller: Skipping profile installation for today.knowingjesus.safe_travels
+12-26 18:01:02.530   507  2352 I ActivityManager: Broadcasting: Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }
+12-26 18:01:02.533   507  2352 I ActivityManager: Enqueued broadcast Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }: 0
+12-26 18:01:02.556   507  5916 I ActivityManager: Broadcasting: Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }
+12-26 18:01:02.556   507  5916 I ActivityManager: Enqueued broadcast Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }: 0
+12-26 18:01:25.825   507  2352 I ActivityManager: Force stopping today.knowingjesus.safe_travels appid=10141 user=0: from pid 6014
+12-26 18:01:25.828   507  2352 I ActivityManager: Killing 5922:today.knowingjesus.safe_travels/u0a141 (adj 200): stop today.knowingjesus.safe_travels due to from pid 6014
+12-26 18:01:25.837  1006  1006 D CarrierSvcBindHelper: onHandleForceStop: [today.knowingjesus.safe_travels]
+12-26 18:01:25.854   507   521 V ActivityManager: Got obituary of 5922:today.knowingjesus.safe_travels
+12-26 18:01:27.886   507  2352 I ActivityManager: Broadcasting: Intent { act=android.intent.action.BOOT_COMPLETED flg=0x400000 cmp=today.knowingjesus.safe_travels/.Boot }
+12-26 18:01:27.888   507  2352 I ActivityManager: Enqueued broadcast Intent { act=android.intent.action.BOOT_COMPLETED flg=0x400000 cmp=today.knowingjesus.safe_travels/.Boot }: 0
+12-26 18:01:27.892   507   536 I ActivityManager: Start proc 6028:today.knowingjesus.safe_travels/u0a141 for broadcast {today.knowingjesus.safe_travels/today.knowingjesus.safe_travels.Boot}
+12-26 18:01:27.912  6028  6028 I us.safe_travels: Using CollectorTypeCC GC.
+12-26 18:01:27.913  6028  6028 W us.safe_travels: Unexpected CPU variant for x86: x86_64.
+12-26 18:01:27.913  6028  6028 W us.safe_travels: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-26 18:01:27.914  6028  6028 E us.safe_travels: Not starting debugger since process cannot load the jdwp agent.
+12-26 18:01:27.925  6028  6028 D nativeloader: Configuring clns-6 for other apk /data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/lib/x86_64:/data/app/~~bgNU7UMgf4dzKz4XI1tGuQ==/today.knowingjesus.safe_travels-TzgqfSe-aX2unIEj7ADyTA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/today.knowingjesus.safe_travels
+12-26 18:01:27.940  6028  6028 V GraphicsEnvironment: ANGLE GameManagerService for today.knowingjesus.safe_travels: false
+12-26 18:01:27.940  6028  6028 V GraphicsEnvironment: today.knowingjesus.safe_travels is not listed in per-application setting
+12-26 18:01:27.967   507  4509 W ActivityManager: Background started FGS: Disallowed [callingPackage: today.knowingjesus.safe_travels; callingUid: 10141; uidState: RCVR; uidBFSL: n/a; intent: Intent { cmp=today.knowingjesus.safe_travels/.FlightWatch (has extras) }; code:DENIED; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-26 18:01:27.967   507  4509 W ActivityManager: startForegroundService() not allowed due to mAllowStartForeground false: service today.knowingjesus.safe_travels/.FlightWatch
+6028

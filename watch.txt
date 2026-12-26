@@ -1,0 +1,10 @@
+Starting service: Intent { cmp=today.knowingjesus.safe_travels/.FlightWatch (has extras) }
+flight EZY3068
+  * ServiceRecord{8e809a2 u0 today.knowingjesus.safe_travels/.FlightWatch}
+    isForeground=true foregroundId=9 types=40000000 foregroundNoti=Notification(channel=watching shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 actions=1 vis=PRIVATE)
+Broadcasting: Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }
+Broadcast completed: result=0
+Broadcasting: Intent { flg=0x400000 cmp=today.knowingjesus.safe_travels/.Wake (has extras) }
+Broadcast completed: result=0
+  * ServiceRecord{8e809a2 u0 today.knowingjesus.safe_travels/.FlightWatch}
+    isForeground=true foregroundId=9 types=40000000 foregroundNoti=Notification(channel=watching shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 actions=1 vis=PRIVATE)

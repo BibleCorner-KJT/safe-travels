@@ -1,0 +1,3 @@
+Starting: Intent { act=android.intent.action.SEND dat=content://media/... typ=application/pdf flg=0x1 cmp=today.knowingjesus.safe_travels/.MainActivity (has extras) }
+Starting: Intent { act=android.intent.action.SEND dat=content://media/... typ=image/png flg=0x1 cmp=today.knowingjesus.safe_travels/.MainActivity (has extras) }
+run-as: package not debuggable: today.knowingjesus.safe_travels
