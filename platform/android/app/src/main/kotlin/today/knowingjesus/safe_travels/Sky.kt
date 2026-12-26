@@ -62,7 +62,9 @@ class Sky(private val a: Activity, private val textures: TextureRegistry) : Even
             270 -> SensorManager.remapCoordinateSystem(m, SensorManager.AXIS_MINUS_Y, SensorManager.AXIS_X, r)
             else -> m.copyInto(r)
         }
-        out?.success(DoubleArray(10) { if (it < 9) r[it].toDouble() else sure.toDouble() })
+        // The fifth number, where a phone gives it, is how far north may be off.
+        val off = if (e.values.size > 4 && e.values[4] > 0f) Math.toDegrees(e.values[4].toDouble()) else -1.0
+        out?.success(DoubleArray(11) { if (it < 9) r[it].toDouble() else if (it == 9) sure.toDouble() else off })
     }
 
     override fun onAccuracyChanged(s: Sensor, how: Int) {
@@ -111,6 +113,8 @@ class Sky(private val a: Activity, private val textures: TextureRegistry) : Even
                     val s = p.surface
                     val r = d.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW)
                     r.addTarget(s)
+                    // A picture that is cut and moved to look calm would no longer fit the sky.
+                    r.set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_OFF)
                     r.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                     @Suppress("DEPRECATION")
                     d.createCaptureSession(listOf(s), object : CameraCaptureSession.StateCallback() {

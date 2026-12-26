@@ -75,7 +75,7 @@ jobs:
           press "Map look"; press Colourful; adb exec-out screencap -p > out/android-6-look.png
           adb shell input keyevent 4; sleep 8; adb exec-out screencap -p > out/android-7-colour.png
           # The sky through the camera of the virtual phone.
-          adb shell pm grant $APP android.permission.CAMERA; press More; adb shell input swipe 500 1500 500 700 400; sleep 1; press "Sky view"; sleep 5; adb exec-out screencap -p > out/android-40-sky.png
+          adb shell pm grant $APP android.permission.CAMERA; press More; adb shell input swipe 500 1500 500 700 400; sleep 1; adb shell pm grant $APP android.permission.ACCESS_FINE_LOCATION; adb shell pm grant $APP android.permission.ACCESS_COARSE_LOCATION; adb emu geo fix -0.45 51.47 100; press "Sky view"; sleep 1; adb exec-out screencap -p > out/android-39-sky1.png; sleep 1; adb exec-out screencap -p > out/android-39-sky3.png; sleep 4; adb emu geo fix -0.45 51.47 100; sleep 3; adb exec-out screencap -p > out/android-40-sky.png
           # This page is always moving, so its buttons cannot be found by name.
           adb shell input tap $((W - 105)) 240; sleep 7; adb exec-out screencap -p > out/android-41-camera.png
           adb emu sensor set acceleration 0:9.0:-3.0; sleep 3; adb exec-out screencap -p > out/android-42-tilted.png; adb emu sensor set acceleration 0:9.8:0; adb shell dumpsys media.camera | grep -iE "Active Camera Clients" -A3 | head -5 > out/camera.txt

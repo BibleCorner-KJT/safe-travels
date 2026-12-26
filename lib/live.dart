@@ -19,6 +19,9 @@ class Aircraft {
   String callsign = '', reg = '', type = '', category = '', squawk = '';
   double lat = 0, lon = 0;
   int? altFt;
+
+  /// The height measured by satellite, where the plane tells it.
+  int? geomFt;
   bool onGround = false, military = false;
   double? speedKt, track, climbFpm;
   DateTime seen = DateTime.fromMillisecondsSinceEpoch(0);
@@ -77,6 +80,7 @@ class Aircraft {
     final alt = j['alt_baro'];
     onGround = alt == 'ground';
     altFt = onGround ? 0 : (_d(alt) ?? _d(j['alt_geom']))?.round();
+    geomFt = onGround ? null : _d(j['alt_geom'])?.round();
     speedKt = _d(j['gs']);
     track = _d(j['track']) ?? _d(j['true_heading']) ?? track;
     climbFpm = _d(j['baro_rate']) ?? _d(j['geom_rate']);
@@ -340,10 +344,77 @@ class Live extends ChangeNotifier {
         (w, v) => 'https://opendata.adsb.fi/api/v2/${w == 'reg' ? 'registration' : w}/$v'),
   ];
 
-  Future<String> _get(String url) async {
+  /// The sky view is open: every question goes to it, and the map waits.
+  bool hold = false;
+
+  /// Asks both networks at the same moment about the planes around a place.
+  /// True as soon as the first has answered; the other adds what only it
+  /// knows. False when nobody answered, null when nobody may be asked yet.
+  Future<bool?> sky(LatLon p, int nm, {bool first = false}) async {
+    if (paused) return null;
+    final now = DateTime.now(), done = Completer<bool>();
+    final l = [
+      for (final s in _on)
+        if (!now.isBefore(s.restUntil) &&
+            now.difference(s.last).inMilliseconds >= (s.counted ? (first ? 300 : 9000) : 1100) &&
+            (!s.counted || s.coins(now) >= 1))
+          s
+    ];
+    if (l.isEmpty) return null;
+    var open = l.length;
+    for (final s in l) {
+      s.spend(now);
+      unawaited(() async {
+        try {
+          final a = await _answer(s.area(p.lat.toStringAsFixed(1), p.lon.toStringAsFixed(1), nm));
+          _take(a.rows, a.at);
+          s.misses = 0;
+          sourceName = s.name;
+          problem = null;
+          lastUpdate = DateTime.now();
+          notifyListeners();
+          if (!done.isCompleted) done.complete(true);
+        } catch (e) {
+          s.failed(e);
+        }
+        if (--open == 0 && !done.isCompleted) done.complete(false);
+      }());
+    }
+    return done.future;
+  }
+
+  /// The planes of one answer, and the moment they were true: an answer that
+  /// a server kept for some seconds would put every plane behind its place.
+  Future<({List<Map<String, dynamic>> rows, DateTime at, int net, int read, int size})> _answer(String url) async {
+    final w = Stopwatch()..start();
+    DateTime? sent, here;
+    final body = await _get(url, (h) {
+      here = DateTime.now();
+      try {
+        sent = HttpDate.parse(h.value(HttpHeaders.dateHeader) ?? '');
+      } catch (_) {
+        // Without a date the answer counts as fresh.
+      }
+    });
+    final net = w.elapsedMilliseconds, rows = await compute(_decode, body);
+    return (rows: rows, at: (here ?? DateTime.now()).subtract(kept(body, sent)), net: net, read: w.elapsedMilliseconds - net, size: body.length);
+  }
+
+  /// How long the server had kept its answer before it was sent.
+  @visibleForTesting
+  static Duration kept(String body, DateTime? sent) {
+    final m = RegExp(r'"now" ?: ?(\d{10,13})(?:\.\d+)?').firstMatch(body);
+    if (m == null || sent == null) return Duration.zero;
+    final n = int.parse(m[1]!), ms = n > 100000000000 ? n : n * 1000;
+    final d = sent.millisecondsSinceEpoch - ms;
+    return Duration(milliseconds: d < 0 || d > 30000 ? 0 : d);
+  }
+
+  Future<String> _get(String url, [void Function(HttpHeaders)? head]) async {
     final req = await _http.getUrl(Uri.parse(url));
     req.headers.set(HttpHeaders.acceptHeader, 'application/json');
     final res = await req.close().timeout(const Duration(seconds: 9));
+    head?.call(res.headers);
     final body = await res
         .transform(const Utf8Decoder(allowMalformed: true))
         .join()
@@ -372,7 +443,7 @@ class Live extends ChangeNotifier {
       s.last = slot.isAfter(now) ? slot : now;
       if (slot.isAfter(now)) await Future<void>.delayed(slot.difference(now));
       try {
-        final list = _take(await compute(_decode, await _get(url(s))));
+        final got = await _answer(url(s)), list = _take(got.rows, got.at);
         sourceName = s.name;
         problem = null;
         lastUpdate = DateTime.now();
@@ -398,7 +469,7 @@ class Live extends ChangeNotifier {
   /// its planes, but never for long.
   Future<void> _afterMap() async {
     final end = DateTime.now().add(const Duration(seconds: 6));
-    while (_beat != null && filling && DateTime.now().isBefore(end)) {
+    while (_beat != null && !hold && filling && DateTime.now().isBefore(end)) {
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
   }
@@ -406,8 +477,8 @@ class Live extends ChangeNotifier {
   @visibleForTesting
   List<Aircraft> ingest(String body) => _take(_decode(body));
 
-  List<Aircraft> _take(List<Map<String, dynamic>> rows) {
-    final now = DateTime.now();
+  List<Aircraft> _take(List<Map<String, dynamic>> rows, [DateTime? at]) {
+    final now = at ?? DateTime.now();
     final out = <Aircraft>[];
     for (final m in rows) {
       final hex = (m['hex'] ?? '').toString();
@@ -457,6 +528,10 @@ class Live extends ChangeNotifier {
 
   final Map<String, MapCell> _known = {};
   List<MapCell> _want = const [];
+
+  /// The pieces around the screen. They are asked for when nothing else is to
+  /// be done, so that moving the map or zooming out shows planes at once.
+  List<MapCell> _ring = const [];
   Timer? _beat;
   DateTime _tidied = DateTime.now();
   DateTime? _since;
@@ -476,6 +551,10 @@ class Live extends ChangeNotifier {
       for (final c in some)
         if (c.key == 'near') _near(c) else _known[c.key] ??= c
     ];
+    _ring = [
+      for (final c in cover(mid, math.max(halfWkm * 2.2, 620), math.max(halfHkm * 2.2, 620)).take(maxCells))
+        if (_known[c.key] ??= c case final k when !_want.contains(k)) k
+    ].take(6).toList();
     if (paused) return;
     _since ??= DateTime.now();
     _beat ??= Timer.periodic(const Duration(milliseconds: 150), (_) => _step());
@@ -494,6 +573,10 @@ class Live extends ChangeNotifier {
         distanceKm(old.mid, c.mid) / 1.852 + c.nm / 1.3 <= old.nm &&
         c.nm > old.nm * .5) {
       return old;
+    }
+    // Inside a large piece that came a moment ago nothing is missing either.
+    for (final k in _known.values) {
+      if (k.key != 'near' && k.done.isAfter(c.done) && distanceKm(k.mid, c.mid) / 1.852 + c.nm / 1.3 <= k.nm) c.done = k.done;
     }
     return _known['near'] = c;
   }
@@ -571,7 +654,8 @@ class Live extends ChangeNotifier {
     final lines = _lines, at = _askAt;
     s.open++;
     try {
-      _take(await compute(_decode, await _get(url)));
+      final got = await _answer(url);
+      _take(got.rows, got.at);
       if (identical(lines, _lines)) fleetDone = math.min(fleetTotal, math.max(fleetDone, at));
       lastUpdate = DateTime.now();
       s.misses = 0;
@@ -588,7 +672,7 @@ class Live extends ChangeNotifier {
   /// A piece that somebody else was asked for and that takes too long. The
   /// very first planes are asked for everywhere at once: the fastest wins.
   MapCell? _late(PlaneNetwork s, DateTime now) {
-    final patience = planes.isEmpty ? 0 : 1500;
+    final patience = planes.isEmpty ? 0 : 1200;
     for (final c in _want) {
       if (c.busy && !c.asked.contains(s.name) && now.difference(c.done).inSeconds > 90 &&
           now.difference(c.askedAt).inMilliseconds >= patience) {
@@ -597,6 +681,30 @@ class Live extends ChangeNotifier {
     }
     return null;
   }
+
+  /// A piece just outside the screen, for later. Only the network that counts
+  /// by the second is asked, and slowly.
+  MapCell? _beyond(PlaneNetwork s, DateTime now) {
+    if (s.counted || _lines.isNotEmpty || now.difference(s.last).inMilliseconds < 2500) return null;
+    for (final c in _ring) {
+      if (!c.busy && now.difference(c.done).inSeconds > 200) return c;
+    }
+    return null;
+  }
+
+  /// Whether a plane that was not heard of for a while is taken off the map.
+  /// Where the map has just been asked for, it is gone; elsewhere it flies on
+  /// for some minutes, so that coming back does not show an empty sky.
+  bool _gone(Aircraft a, DateTime now) {
+    final s = now.difference(a.seen).inSeconds;
+    if (s < 120) return false;
+    if (_lines.isNotEmpty && _inFleet(a) || filling) return s > 660;
+    if (s > ((a.altFt ?? 0) > 25000 && !a.onGround ? 300 : 150)) return true;
+    return _want.any((c) => now.difference(c.done).inSeconds < 60 && distanceKm(c.mid, a.at) < c.nm * 1.852);
+  }
+
+  @visibleForTesting
+  void tidy(DateTime now) => planes.removeWhere((_, a) => _gone(a, now));
 
   MapCell? _next(DateTime now) {
     final every = Duration(seconds: 7 + _want.length * 2);
@@ -615,7 +723,7 @@ class Live extends ChangeNotifier {
 
   void _step() {
     final now = DateTime.now();
-    for (final s in _on) {
+    for (final s in hold ? const <PlaneNetwork>[] : _on) {
       // Pieces of the map not seen yet come first, then the airline.
       final empty = _want.any((c) => !c.busy && now.difference(c.done).inSeconds > 90);
       if (s.open > 5 || !s.may(now, urgent: empty)) continue;
@@ -625,19 +733,16 @@ class Live extends ChangeNotifier {
         _fetchFleet(s, far);
         continue;
       }
-      final c = _next(now) ?? _late(s, now);
+      final c = _next(now) ?? _late(s, now) ?? _beyond(s, now);
       if (c == null) continue;
       s.spend(now);
       _fetch(s, c);
     }
     if (now.difference(_tidied).inSeconds > 10) {
       _tidied = now;
-      final old = now.subtract(const Duration(seconds: 120));
-      final long = now.subtract(const Duration(minutes: 11));
-      planes.removeWhere(
-          (_, a) => a.seen.isBefore(_lines.isNotEmpty && _inFleet(a) || filling ? long : old));
+      tidy(now);
       final last = lastUpdate ?? _since;
-      final silent = last != null && now.difference(last).inSeconds > 45;
+      final silent = !hold && last != null && now.difference(last).inSeconds > 45;
       problem = silent && _want.isNotEmpty
           ? tr('No live data right now. Trying again.')
           : null;
@@ -652,12 +757,10 @@ class Live extends ChangeNotifier {
     c.askedAt = DateTime.now();
     s.open++;
     try {
-      final w = Stopwatch()..start();
-      final body = await _get(
+      final got = await _answer(
           s.area(c.mid.lat.toStringAsFixed(3), c.mid.lon.toStringAsFixed(3), c.nm));
-      final net = w.elapsedMilliseconds;
-      c.found = _take(await compute(_decode, body)).length;
-      speed.answer(s.name, net, w.elapsedMilliseconds - net, body.length, c.found);
+      c.found = _take(got.rows, got.at).length;
+      speed.answer(s.name, got.net, got.read, got.size, c.found);
       c.done = lastUpdate = DateTime.now();
       s.misses = 0;
       sourceName = s.name;

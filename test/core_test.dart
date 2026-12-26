@@ -170,6 +170,48 @@ void main() {
     expect(flightTime(2424), '3 h 30 min');
   });
 
+  test('sky view: lines up with what the person points at', () {
+    final l = [('sun', Vec.at(200, 30)), ('plane', Vec.at(120, 42)), ('low', Vec.at(118, 9))];
+    final (n, turn) = lineUp(Vec.at(188, 31), l)!;
+    expect(n, 'sun');
+    expect(turn, closeTo(12, .01));
+    expect(lineUp(Vec.at(2, 41), [('p', Vec.at(355, 42))])!.$2, closeTo(-7, .01));
+    expect(lineUp(Vec.at(188, 60), l), isNull);
+    // After the turn the phone looks exactly there.
+    final flat = [1.0, 0, 0, 0, 0, -1, 0, 1, 0].map((x) => x.toDouble()).toList();
+    final g = Gaze.phone(flat, 0), h = Gaze.phone(flat, 12);
+    expect((h.ahead.azimuth - g.ahead.azimuth + 360) % 360, closeTo(12, .01));
+    // Trembling is calmed, a real turn is followed.
+    expect(Gaze.to(0, 20).steady(Gaze.to(.4, 20)).ahead.azimuth, lessThan(.1));
+    expect(Gaze.to(0, 20).steady(Gaze.to(30, 20)).ahead.azimuth, greaterThan(15));
+    // From a mountain a low plane stands lower.
+    const me = LatLon(34, 36);
+    final p = destination(me, 90, 5);
+    expect(towards(me, 2000, p, 3000).height, closeTo(11.3, .3));
+    expect(towards(me, 0, p, 3000).height, closeTo(30.9, .3));
+    expect(guessedM(450), 10000);
+  });
+
+  test('an answer that was kept on the way does not put planes behind', () {
+    final sent = DateTime.utc(2026, 12, 26, 12, 0, 10);
+    expect(Live.kept('{"now": ${DateTime.utc(2026, 12, 26, 12, 0, 4).millisecondsSinceEpoch}, "ac":[]}', sent).inSeconds, 6);
+    expect(Live.kept('{"ac":[],"now":${DateTime.utc(2026, 12, 26, 12, 0, 4).millisecondsSinceEpoch ~/ 1000}.5}', sent).inSeconds, 6);
+    expect(Live.kept('{"ac":[]}', sent), Duration.zero);
+    expect(Live.kept('{"now":1000000000}', sent), Duration.zero);
+  });
+
+  test('planes stay a while where the map has not looked again', () {
+    final l = Live(offline, paused: true);
+    l.ingest(jsonEncode({'ac': [
+      {'hex': 'a00001', 'lat': 45.0, 'lon': 10.0, 'gs': 450, 'track': 90, 'alt_baro': 35000, 'alt_geom': 36000, 'seen_pos': 200},
+      {'hex': 'a00002', 'lat': 45.0, 'lon': 10.0, 'gs': 150, 'track': 90, 'alt_baro': 3000, 'seen_pos': 200},
+      {'hex': 'a00003', 'lat': 45.0, 'lon': 10.0, 'gs': 450, 'track': 90, 'alt_baro': 35000, 'seen_pos': 20},
+    ]}));
+    expect(l.planes['a00001']!.geomFt, 36000);
+    l.tidy(DateTime.now());
+    expect(l.planes.keys, ['a00001', 'a00003']);
+  });
+
   test('moving a wide map keeps most pieces', () {
     final a = Live.cover(const LatLon(45, 10), 700, 900).map((c) => c.key).toSet();
     final b = Live.cover(const LatLon(45, 13), 700, 900).map((c) => c.key).toSet();

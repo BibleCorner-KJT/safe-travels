@@ -401,6 +401,26 @@ void main() {
   }
   testWidgets('sky to Jerusalem', (t) => shoot(t, '90-sky-south', before: busySky,
       page: SkyScreen(from: const LatLon(33.89, 35.5), when: DateTime.utc(2026, 12, 24, 19, 5), toward: 176)));
+  testWidgets('sky away from Jerusalem', (t) => shoot(t, '90-sky-north', before: () { busySky(); store.skyPlaces = {'athos', 'city', 'sinai'}; },
+      page: SkyScreen(from: const LatLon(45.5, -73.6), when: DateTime.utc(2026, 12, 24, 17, 5), toward: 300)));
+  testWidgets('sky towards Jerusalem from Montreal', (t) => shoot(t, '90-sky-far', before: busySky,
+      page: SkyScreen(from: const LatLon(45.5, -73.6), when: DateTime.utc(2026, 12, 24, 17, 5), toward: 55)));
+  testWidgets('places of the sky view', (t) => shoot(t, '90-sky-places', before: busySky,
+      page: SkyScreen(from: const LatLon(45.5, -73.6), when: DateTime.utc(2026, 12, 24, 17, 5)), after: () async {
+    await t.tap(find.byIcon(Icons.church_outlined));
+    await t.pump(); await t.pump(const Duration(seconds: 1));
+  }));
+  testWidgets('the sky is not called empty before an answer came', (t) async {
+    store.language = 'en';
+    store.skyPlaces = {};
+    live.planes.clear();
+    await t.pumpWidget(MaterialApp(navigatorKey: nav, home: const SkyScreen(from: LatLon(45.5, -73.6))));
+    await t.pump(const Duration(seconds: 3));
+    expect(find.text('No plane in your sky right now'), findsNothing);
+    expect(find.text('Looking for planes'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    expect(live.hold, false);
+  });
   testWidgets('sky to the moon', (t) => shoot(t, '90-sky-moon', before: busySky,
       page: SkyScreen(from: const LatLon(33.89, 35.5), when: DateTime.utc(2026, 12, 24, 17, 0), toward: 80)));
   testWidgets('sky wide', (t) => shoot(t, '91-sky-wide', before: busySky, size: const Size(1100, 700),

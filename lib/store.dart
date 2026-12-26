@@ -378,6 +378,18 @@ class Native {
     }
   }
 
+  /// Where the phone already knows it is, without searching or asking for
+  /// permission: null when it is not allowed, empty when it does not know.
+  static Future<List<double>?> lastPlace() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      final l = await _ch.invokeMethod<List<dynamic>>('lastPlace');
+      return l == null ? null : [for (final v in l) (v as num).toDouble()];
+    } catch (_) {
+      return null;
+    }
+  }
+
   static Future<void> locateStop() async {
     if (Platform.isAndroid) await _ch.invokeMethod<void>('locateStop');
   }
@@ -462,6 +474,10 @@ class Store extends ChangeNotifier {
 
   /// The language of the names on the street map: 'app', 'local' or a language.
   String mapNames = 'app';
+
+  /// What the sky view shows besides Jerusalem, and the airport of home.
+  Set<String> skyPlaces = {};
+  String homePort = '';
   String travelBy = 'car';
   int margin = 20;
 
@@ -896,6 +912,8 @@ class Store extends ChangeNotifier {
         'roads': roads,
         'streets': streets,
         'mapNames': mapNames,
+        'skyPlaces': skyPlaces.toList(),
+        'homePort': homePort,
         'by': travelBy,
         'margin': margin,
         'sounds': sounds,
@@ -944,6 +962,8 @@ class Store extends ChangeNotifier {
     roads = j['roads'] == true;
     streets = j['streets'] == true;
     mapNames = const ['app', 'local', 'en', 'fr', 'es', 'it', 'de', 'ar', 'el'].contains(j['mapNames']) ? j['mapNames'] as String : 'app';
+    skyPlaces = {for (final x in j['skyPlaces'] is List ? j['skyPlaces'] as List : const []) '$x'};
+    homePort = j['homePort'] is String ? j['homePort'] as String : '';
     dataKey = j['dataKey'] is String ? j['dataKey'] as String : '';
     dataFrom = j['dataFrom'] == 'rapid' ? 'rapid' : 'market';
     travelBy = const ['car', 'bike', 'foot'].contains(j['by']) ? j['by'] as String : 'car';

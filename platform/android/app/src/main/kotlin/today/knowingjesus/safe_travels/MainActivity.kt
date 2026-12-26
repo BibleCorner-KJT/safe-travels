@@ -229,6 +229,7 @@ class MainActivity : FlutterActivity() {
                 result.success(null)
             }
             "locate" -> locate(result)
+            "lastPlace" -> result.success(lastPlace())
             "skyOpen" -> openSky(result)
             "skyClose" -> {
                 sky?.close()
@@ -301,6 +302,22 @@ class MainActivity : FlutterActivity() {
                 if (l.hasBearing()) l.bearing.toDouble() else none
             )
         )
+    }
+
+    /** What the phone itself remembers of the last ten minutes. Nothing is searched, asked or sent. */
+    private fun lastPlace(): List<Double>? {
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) return null
+        val now = android.os.SystemClock.elapsedRealtimeNanos()
+        val l = places.allProviders.mapNotNull {
+            try {
+                places.getLastKnownLocation(it)
+            } catch (e: Exception) {
+                null
+            }
+        }.filter { now - it.elapsedRealtimeNanos < 600_000_000_000L && (!it.hasAccuracy() || it.accuracy < 2000f) }
+            .minByOrNull { (if (it.hasAccuracy()) it.accuracy else 1000f) + (now - it.elapsedRealtimeNanos) / 1e9f * 5 }
+            ?: return emptyList()
+        return listOf(l.latitude, l.longitude, if (l.hasAltitude()) l.altitude else Double.NaN)
     }
 
     private fun locateStop() {

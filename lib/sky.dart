@@ -58,6 +58,12 @@ class Gaze {
     return Gaze(x.dot(r) < 0 ? r.unit : x, x.cross(a), a);
   }
 
+  /// Still when the hand only trembles, quick when the phone really turns.
+  Gaze steady(Gaze o) {
+    final d = math.acos(ahead.dot(o.ahead).clamp(-1.0, 1.0)) / _r;
+    return calmer(o, (.07 + d * .07).clamp(.07, .65));
+  }
+
   /// Where a direction stands on a screen with its middle at [mid]; null
   /// when it is behind the person.
   Offset? spot(Vec d, Offset mid, double focal) {
@@ -74,6 +80,26 @@ Vec towards(LatLon me, double myM, LatLon p, double altM) {
   final h1 = earthKm + myM / 1000, h2 = earthKm + altM / 1000;
   return Vec.at(bearing(me, p), math.atan2(h2 * math.cos(t) - h1, h2 * math.sin(t)) / _r);
 }
+
+/// Finds what the person points at, and how far the compass has to be turned
+/// for it. Heights can be trusted, so only what stands about as high counts.
+(String, double)? lineUp(Vec ahead, List<(String, Vec)> l) {
+  (String, double)? best;
+  var cost = 90.0;
+  for (final (name, v) in l) {
+    final up = (v.height - ahead.height).abs(), side = (v.azimuth - ahead.azimuth + 540) % 360 - 180;
+    if (up > 9 || side.abs() > 75 || v.height > 80) continue;
+    final x = up * 4 + side.abs();
+    if (x < cost) {
+      cost = x;
+      best = (name, side);
+    }
+  }
+  return best;
+}
+
+/// How high a plane is taken to be when it does not say: fast ones fly high.
+double guessedM(double? speedKt) => (speedKt ?? 0) > 300 ? 10000 : (speedKt ?? 0) > 160 ? 3000 : 900;
 
 /// The distance through the air, in kilometres.
 double slant(LatLon me, LatLon p, double altM) {

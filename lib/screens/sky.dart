@@ -61,7 +61,17 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
   Timer? _ask, _search;
   late LatLon me = widget.from ?? mainCamera.centre;
   bool mine = false, searching = false;
-  double needle = 0, byHand = 0, sure = 3;
+  double needle = 0, byHand = 0, sure = 3, off = -1;
+
+  /// How high the person stands, in metres above the sea.
+  double myM = 0;
+  bool lining = false, _busy = false;
+  int _rounds = 0, _fails = 0;
+  DateTime _asked = DateTime(2000);
+  DateTime? _answered;
+
+  /// Only in memory, for opening the page again a moment later.
+  static (LatLon, double, DateTime)? _here;
   Gaze gaze = Gaze.to(0, 24);
   late double az = widget.toward ?? 0;
   double up = 24;
@@ -84,14 +94,40 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
     _held = Native.held().listen((m) {
       if (m.length < 10) return;
       final g = Gaze.phone(m, needle + byHand);
-      gaze = phone ? gaze.calmer(g, .35) : g;
+      gaze = phone ? gaze.steady(g) : g;
       sure = m[9];
+      if (m.length > 10) off = m[10];
       if (!phone && mounted) setState(() => phone = true);
     }, onError: (_) {});
     _moved();
     _tick.start();
+    live.hold = true;
+    _find();
     _around();
-    _ask = Timer.periodic(const Duration(seconds: 10), (_) => _around());
+    _ask = Timer.periodic(const Duration(milliseconds: 400), (_) => _around());
+  }
+
+  /// Uses the place that the phone knows already, and searches for a better
+  /// one by itself once the person has allowed it.
+  Future<void> _find() async {
+    if (widget.from != null || widget.when != null) return;
+    if (_here case (final p, final m, final t)? when DateTime.now().difference(t).inMinutes < 10) _stand(p, m);
+    final l = await Native.lastPlace();
+    if (l == null || !mounted) return;
+    if (l.length > 2 && !mine) _stand(LatLon(l[0], l[1]), l[2]);
+    unawaited(_locate());
+  }
+
+  void _stand(LatLon p, double alt) {
+    me = p;
+    myM = alt.isFinite ? alt.clamp(-400.0, 9000.0) : 0;
+    _here = (p, myM, DateTime.now());
+    _rounds = 0;
+    _answered = null;
+    _asked = DateTime(2000);
+    _moved();
+    _around();
+    if (mounted) setState(() => mine = true);
   }
 
   @override
@@ -101,6 +137,7 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
     _held?.cancel();
     _ask?.cancel();
     _search?.cancel();
+    live.hold = false;
     Native.locateStop();
     Native.skyClose();
     if (Platform.isAndroid) SystemChrome.setPreferredOrientations(const []);
@@ -122,21 +159,53 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
 
   /// Planes around here. The networks get the place rounded to a tenth of a
   /// degree, about ten kilometres, never the place itself.
-  void _around() {
+  ///
+  /// First the near ones, for a quick answer, then as far as one can see. An
+  /// unanswered question is asked again after a second, not after ten.
+  Future<void> _around() async {
+    final t = DateTime.now(), fresh = _answered != null && _fails == 0;
+    if (_busy || widget.when != null || t.difference(_asked).inMilliseconds < (_rounds > 1 && fresh ? 4000 : 1000)) return;
+    _busy = true;
+    final from = me;
     double r(double v) => (v * 10).round() / 10;
-    live.around(LatLon(r(me.lat), r(me.lon)), 80);
+    try {
+      final ok = await live.sky(LatLon(r(me.lat), r(me.lon)), _rounds == 0 ? 35 : 65, first: _rounds < 2);
+      if (!mounted) return;
+      if (ok == null || from != me) return;
+      _asked = DateTime.now();
+      if (ok) {
+        _rounds++;
+        _fails = 0;
+        _answered = DateTime.now();
+        _sorted = DateTime(2000);
+      } else {
+        _fails++;
+      }
+      setState(() {});
+    } finally {
+      _busy = false;
+    }
   }
 
   void _moved() {
     Native.skyNorth(me.lat, me.lon).then((v) => needle = v).catchError((_) => 0.0);
     const jerusalem = LatLon(31.7785, 35.2297);
     _Far to(String name, LatLon p, bool holy) => (name, Vec.at(bearing(me, p), 0), distanceKm(me, p), holy);
+    const places = {
+      'sinai': ('Mount Sinai', LatLon(28.5559, 33.9760)),
+      'athos': ('Mount Athos', LatLon(40.2572, 24.2453)),
+      'city': ('Constantinople', LatLon(41.0086, 28.9802)),
+    };
+    final home = store.skyPlaces.contains('home') ? offline.airport(store.homePort) : null;
     final ports = [
       for (final a in offline.airports)
-        if (a.size == 3 && (a.lat - me.lat).abs() < 1.2) to(a.code, a.at, false)
+        if (a.size == 3 && a != home && (a.lat - me.lat).abs() < 1.2) to(a.code, a.at, false)
     ]..sort((a, b) => a.$3.compareTo(b.$3));
     far = [
       if (distanceKm(me, jerusalem) > 3) to(tr('Jerusalem'), jerusalem, true),
+      for (final MapEntry(key: k, value: (name, p)) in places.entries)
+        if (store.skyPlaces.contains(k) && distanceKm(me, p) > 1) to(tr(name), p, true),
+      if (home != null && distanceKm(me, home.at) > 1) to(tr('My home'), home.at, false),
       for (final p in ports.take(4)) if (p.$3 < 110) p,
     ];
     _sorted = DateTime(2000);
@@ -145,15 +214,17 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
   void _sort() {
     final t = now, l = <_Seen>[];
     for (final a in live.planes.values) {
-      if (a.onGround || (a.lat - me.lat).abs() > 2.2) continue;
-      if (widget.when == null && t.difference(a.seen).inSeconds > 75) continue;
-      final p = widget.when == null ? a.atTime(t) : a.at, m = (a.altFt ?? 0) * .3048;
-      final d = towards(me, 0, p, m);
+      // Some send "on the ground" while they fly; their speed tells better.
+      if (a.onGround && (a.speedKt ?? 0) < 90 || (a.lat - me.lat).abs() > 2.2) continue;
+      if (widget.when == null && t.difference(a.seen).inSeconds > 100) continue;
+      final ft = a.onGround ? null : a.geomFt ?? a.altFt;
+      final p = widget.when == null ? a.atTime(t) : a.at, m = ft == null ? guessedM(a.speedKt) : ft * .3048;
+      final d = towards(me, myM, p, m);
       // Lower or farther than this nobody can see it with the naked eye.
-      final km = slant(me, p, m);
+      final km = slant(me, p, m - myM);
       if ((d.height < 2.5 || km > 110) && a != chosen) continue;
       final track = a.track ?? 0;
-      l.add(_Seen(a, d, towards(me, 0, destination(p, track, 1), m), towards(me, 0, destination(p, track + 90, 1), m), km));
+      l.add(_Seen(a, d, towards(me, myM, destination(p, track, 1), m), towards(me, myM, destination(p, track + 90, 1), m), km));
     }
     l.sort((a, b) => a.km.compareTo(b.km));
     final aim = l.where((s) => s.a == chosen).firstOrNull ?? l.where((s) => s.dir.height > 6).firstOrNull;
@@ -213,10 +284,19 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
         if (l == null || !mounted || !searching) return;
         _search?.cancel();
         await Native.locateStop();
-        me = LatLon(l[0], l[1]);
-        _moved();
-        _around();
-        if (mounted) setState(() { mine = true; searching = false; note = ''; });
+        final p = LatLon(l[0], l[1]);
+        searching = false;
+        note = '';
+        // Only a real difference starts the search for planes again.
+        if (mine && distanceKm(p, me) < 3) {
+          me = p;
+          myM = l[2].isFinite ? l[2].clamp(-400.0, 9000.0) : myM;
+          _here = (p, myM, DateTime.now());
+          _moved();
+          setState(() {});
+        } else {
+          _stand(p, l[2]);
+        }
       } catch (e) {
         _search?.cancel();
         if (mounted) {
@@ -239,10 +319,9 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
     if (a == null || !mounted) return;
     _search?.cancel();
     Native.locateStop();
-    me = a.at;
+    _stand(a.at, 0);
     aimed = false;
-    _moved();
-    _around();
+    _here = null;
     setState(() { mine = searching = false; note = ''; });
   }
 
@@ -274,13 +353,69 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
     final k = 57.3 / _focal(s);
     if (phone) {
       // Corrects a compass that is a little off.
-      byHand = (byHand - d.dx * k).clamp(-60.0, 60.0);
+      byHand = (byHand - d.dx * k + 540) % 360 - 180;
     } else {
       aimed = true;
       az = (az - d.dx * k) % 360;
       up = (up + d.dy * k).clamp(-25.0, 88.0);
     }
   }
+
+  /// Turns the painted sky until the sun, the moon or a plane stands where the
+  /// person sees it.
+  void _line() {
+    final t = now, sun = lightOver(me, sunAt(t)), moon = lightOver(me, moonOver(t));
+    final hit = lineUp(gaze.ahead, [
+      if (sun.height > 1) (tr('the sun'), sun),
+      if (moon.height > 3 && moonLit(t) > .1) (tr('the moon'), moon),
+      for (final s in seen)
+        if (s.km < 45 && s.dir.height > 8) (_name(s.a), s.dir),
+    ]);
+    if (hit == null) return say(tr('Nothing known stands there. Try the sun, the moon or a plane.'));
+    setState(() {
+      byHand = (byHand + hit.$2 + 540) % 360 - 180;
+      lining = false;
+    });
+    say(tr('Lined up with {0}', [hit.$1]));
+  }
+
+  /// Which places are shown besides Jerusalem.
+  void _places() => showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: pal.surface,
+      builder: (c) => StatefulBuilder(
+          builder: (c, again) => SafeArea(
+              child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Text(tr('Places in the sky view'), style: txt(22, w: 700)),
+                    const SizedBox(height: 4),
+                    Text(tr('Jerusalem is always shown. Which others would you like?'), style: txt(15, c: pal.muted)),
+                    const SizedBox(height: 8),
+                    for (final (id, name, more) in [
+                      ('sinai', tr('Mount Sinai'), tr("Saint Catherine's Monastery")),
+                      ('athos', tr('Mount Athos'), tr('The holy mountain in Greece')),
+                      ('city', tr('Constantinople'), tr('Hagia Sophia, in Istanbul')),
+                      ('home', tr('My home'), offline.airport(store.homePort)?.place ?? tr('Choose the airport of your home')),
+                    ])
+                      SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          activeThumbColor: pal.accent,
+                          title: Text(name, style: txt(17, w: 600)),
+                          subtitle: Text(more, style: txt(14, c: pal.muted)),
+                          value: store.skyPlaces.contains(id),
+                          onChanged: (v) async {
+                            if (v && id == 'home') {
+                              final a = await Navigator.of(c).push(MaterialPageRoute<Airport>(builder: (_) => PickAirport(tr('Choose the airport of your home'))));
+                              if (a == null) return;
+                              store.homePort = a.iata.isEmpty ? a.icao : a.iata;
+                            }
+                            store.change(() => v ? store.skyPlaces.add(id) : store.skyPlaces.remove(id));
+                            _moved();
+                            if (c.mounted) again(() {});
+                          }),
+                  ])))));
 
   void _tap(Offset p) {
     _Seen? best;
@@ -320,6 +455,15 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
                       camera == null ? 'Look through the camera' : 'Painted sky', _camera, on: camera != null),
                 ],
               ])),
+          PositionedDirectional(
+              end: 14, top: side.top + 72,
+              child: Column(children: [
+                SquareButton(Icons.church_outlined, tr('Places in the sky view'), _places),
+                if (phone) ...[
+                  const SizedBox(height: 8),
+                  SquareButton(Icons.filter_center_focus_rounded, tr('Line up'), () => setState(() => lining = !lining), on: lining),
+                ],
+              ])),
           Positioned(left: 14, right: 14, bottom: 14, child: _below()),
         ]);
       }));
@@ -355,7 +499,7 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
                 borderRadius: BorderRadius.circular(20),
                 child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    child: a != null ? _plane(a, s) : _sum()))));
+                    child: lining ? _lineCard() : a != null ? _plane(a, s) : _sum()))));
   }
 
   Widget _plane(Aircraft a, _Seen? s) {
@@ -369,7 +513,7 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
         Text(
             s == null
                 ? tr('Not in your sky now')
-                : [offline.typeName(a.type), altText(a.altFt), distText(s.km)].where((x) => x.isNotEmpty).join(', '),
+                : [offline.typeName(a.type), a.altFt == null || a.onGround ? tr('height unknown') : altText(a.altFt), distText(s.km)].where((x) => x.isNotEmpty).join(', '),
             style: txt(14, c: pal.muted)),
       ])),
       const SizedBox(width: 10),
@@ -378,15 +522,34 @@ class _SkyScreenState extends State<SkyScreen> with WidgetsBindingObserver, Sing
     ]);
   }
 
+  Widget _lineCard() => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        Text(tr('Put the cross on something you really see'), style: txt(17, w: 700)),
+        Text(tr('The sun, the moon or a plane. Then tap Line up, and everything stands in its right place. Never look straight into the sun.'), style: txt(14, c: pal.muted)),
+        const SizedBox(height: 10),
+        BigButton('Line up', _line, icon: Icons.filter_center_focus_rounded),
+      ]);
+
+  /// Never says that the sky is empty before somebody has answered.
+  String get _state {
+    if (seen.isNotEmpty) return tr('{0} planes in your sky', [seen.length]);
+    final a = _answered;
+    if (widget.when != null || a != null && DateTime.now().difference(a).inSeconds < 25) return tr('No plane in your sky right now');
+    return _fails > 1 || a != null ? tr('No answer yet. Trying again.') : tr('Looking for planes');
+  }
+
   Widget _sum() => Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Text(seen.isEmpty ? tr('No plane in your sky right now') : tr('{0} planes in your sky', [seen.length]), style: txt(17, w: 700)),
+        Text(_state, style: txt(17, w: 700)),
         Text(
             note.isNotEmpty
                 ? note
+                : phone && !mine && !searching
+                    ? tr('This is the sky over {0}. Tap Use my location above for your own.', [offline.cityNear(me) ?? tr('the middle of your map')])
+                    : phone && off > 20
+                        ? tr('The compass may be {0} degrees off. Tap Line up to correct it.', [off.round()])
                 : phone && sure < 2
                     ? tr('The compass is not sure. Move the phone in the shape of an 8.')
                     : phone
-                        ? tr('Hold the phone up and turn around. If a plane stands a little beside its place, drag the sky.')
+                        ? tr('Hold the phone up and turn around. If a plane stands beside its place, tap Line up.')
                         : tr('Drag to look around. Tap a plane to see where it goes.'),
             style: txt(14, c: note.isNotEmpty ? pal.accent : pal.muted)),
         if (camera != null) Text(tr('The camera picture stays on this screen. It is never saved or sent.'), style: txt(13, c: pal.muted)),
@@ -468,7 +631,48 @@ class _SkyPainter extends CustomPainter {
     }
     _horizon(canvas, z, spot, on, painted, sun);
     _planes(canvas, z, mid, spot, on, painted);
+    _jerusalem(canvas, z, mid, spot, on, painted);
+    if (s.lining) {
+      final p = Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke;
+      canvas.drawCircle(mid, 30, Paint()..color = const Color(0x55000000)..strokeWidth = 6..style = PaintingStyle.stroke);
+      canvas.drawCircle(mid, 30, p);
+      for (final d in const [Offset(1, 0), Offset(-1, 0), Offset(0, 1), Offset(0, -1)]) {
+        canvas.drawLine(mid + d * 12, mid + d * 44, p);
+      }
+    }
   }
+
+  /// Always there: an arrow at the edge towards Jerusalem, until one faces it.
+  void _jerusalem(Canvas canvas, Size z, Offset mid, Offset? Function(Vec) spot, bool Function(Offset, [double]) on, bool painted) {
+    final j = s.far.firstOrNull;
+    if (j == null || !j.$4) return;
+    final (name, d, km, _) = j;
+    final p0 = spot(Vec.at(d.azimuth, painted ? 4.6 : 1.5));
+    if (p0 != null && Rect.fromLTRB(20, 130, z.width - 20, z.height - 110).contains(p0)) return;
+    var to = Offset(d.dot(s.gaze.right), -d.dot(s.gaze.up));
+    to = to.distance < .01 ? const Offset(1, 0) : to / to.distance;
+    const gold = Color(0xFFFFD27A);
+    final l = _text('$name, ${distText(km)}', 14, 700, gold);
+    // Below the row of buttons and above the card, whichever way it points.
+    final area = Rect.fromLTRB(44, 260, math.max(45, z.width - 44), math.max(261, z.height - 215));
+    final c = area.center, k = math.min(area.width / 2 / math.max(to.dx.abs(), .001), area.height / 2 / math.max(to.dy.abs(), .001));
+    var p = c + to * k;
+    if (_arrow != null && (_arrow! - p).distance < 76) p += Offset(0, p.dy > c.dy ? -84 : 84);
+    canvas.drawCircle(p, 25, Paint()..color = const Color(0xD9061018));
+    canvas.drawCircle(p, 25, Paint()..color = gold..style = PaintingStyle.stroke..strokeWidth = 1.6);
+    paintCross(canvas, p, 27, gold);
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.rotate(to.direction);
+    canvas.drawPath(Path()..moveTo(40, 0)..lineTo(28, -8)..lineTo(28, 8)..close(), Paint()..color = gold);
+    canvas.restore();
+    final q = Offset((p.dx - l.width / 2).clamp(8.0, math.max(8.0, z.width - l.width - 8)), p.dy + 34);
+    canvas.drawRRect(RRect.fromRectAndRadius((q & l.size).inflate(5), const Radius.circular(9)), Paint()..color = const Color(0xD9061018));
+    l.paint(canvas, q);
+  }
+
+  /// Where the arrow to a plane was drawn, so that the two never cover each other.
+  static Offset? _arrow;
 
   static Shader _line(Offset a, Offset b, List<Color> c, List<double> st) => ui.Gradient.linear(a, b, c, st);
 
@@ -640,11 +844,13 @@ class _SkyPainter extends CustomPainter {
     }
     // The way to the plane that is looked for, or to the closest one.
     final aim = s.seen.where((x) => x.a == s.chosen).firstOrNull ?? (inView ? null : s.seen.firstOrNull);
+    _arrow = null;
     if (aim == null || aim.at != null && on(aim.at!, -20)) return;
     var to = Offset(aim.dir.dot(s.gaze.right), -aim.dir.dot(s.gaze.up));
     to = to.distance < .01 ? const Offset(1, 0) : to / to.distance;
     final e = Offset(z.width / 2 - 46, z.height / 2 - 150);
     final p = mid + to * math.min(e.dx / math.max(to.dx.abs(), .001), e.dy / math.max(to.dy.abs(), .001));
+    _arrow = p;
     canvas.drawCircle(p, 27, Paint()..color = const Color(0xD9061018));
     canvas.save();
     canvas.translate(p.dx, p.dy);
