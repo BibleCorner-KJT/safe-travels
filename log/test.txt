@@ -1,0 +1,119 @@
+00:00 +0: loading /home/runner/work/pilgrimwings/pilgrimwings/test/core_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: distances and map positions
+00:00 +1: a route over the Pacific does not jump across the map
+00:00 +2: flight numbers go both ways
+00:00 +3: airport search ignores accents and finds codes
+00:00 +4: aircraft get their own outline
+00:00 +5: live data is read, and records without a position are skipped
+00:00 +6: routes: right leg, and nothing when the plane is nowhere near
+00:00 +7: the built-in route list
+00:00 +8: a wide map is covered by several circles, a close one by one
+00:00 +9: no gaps on a wide screen, anywhere on earth
+00:00 +10: departures say when the flight left, not how far it is
+00:00 +11: sky view: lines up with what the person points at
+00:00 +12: an answer that was kept on the way does not put planes behind
+00:00 +13: planes stay a while where the map has not looked again
+00:00 +14: moving a wide map keeps most pieces
+00:00 +15: airline colours stay visible on a dark and a light map
+00:00 +16: groups of planes
+00:00 +17: countries, flags and airport maps
+00:00 +18: gates: found as people type them
+00:00 +19: every airport map can be read, and has gates inside the airport
+00:00 +20: changing planes
+00:00 +21: a late plane: only a real delay is worth a warning
+00:00 +22: on board: the way, the land below and the right window
+00:00 +23: the plane of somebody else: live, then carried on along the way
+00:00 +24: every airport leads to its own page and to a board
+00:00 +25: special planes say why
+00:00 +26: facts: every picture on the map and every step has its words, in every language
+00:00 +27: Pascha, and a church on the Sunday of a trip
+00:00 +28: two fingers zoom a map, also inside a page that scrolls
+00:01 +29: history: finished flights move over, stay after a restart, and are not synced
+00:01 +30: the plane networks are never asked more than they allow
+00:01 +31: one version number everywhere
+00:01 +32: boarding pass: one flight, two flights, and nonsense
+00:01 +33: ticket text: several ways to write it
+00:01 +34: a holiday booking: only cities, an unknown number, and a night flight back
+00:01 +35: tickets in the forms of many airlines and agencies
+00:02 +36: tickets as files: PDF, photo, screenshot, wallet and email
+00:10 +37: phases of a journey, and which one comes first
+00:10 +38: timeline of a whole journey runs in order
+00:10 +39: passport stamps
+00:10 +40: holy places and journeys
+00:10 +41: how complete an airport map is
+00:10 +42: day and night
+00:10 +43: flights between two cities
+00:10 +44: ticket times
+00:10 +45: a coming flight: saved, watched on its day, its plane guessed only away from home
+00:10 +46: timeline runs in order and says what was seen
+00:10 +47: aircraft to point out
+00:10 +48: one-handed zoom: tap, touch again and slide
+00:10 +49: weather report
+00:10 +50: private data is encrypted, survives a restart and a password
+00:10 +51: private data a PIN: tied to this device, slower after wrong tries, and locked again
+00:12 +52: private data a damaged file is reported and kept
+00:12 +53: private data backup merges and refuses a wrong password
+00:12 +54: several devices two devices end up the same, and removals are not undone
+00:12 +55: several devices the website never gets the key or anything readable
+00:12 +56: several devices past flights, travellers and passports come along too
+00:13 +57: several devices many years of flights still fit
+00:13 +58: several devices what an older version only carried along is taken in
+00:13 +59: several devices wrong keys, a spoiled copy and a quiet website change nothing
+00:13 +60: several devices deleting the copy stops every device, and no flight is lost
+00:13 +61: several devices saving at the same moment loses nothing
+00:13 +62: out-and-back flights: the leg follows the direction of travel
+00:13 +63: every airport has a clock that exists
+00:13 +64: landing times are an honest range
+00:13 +65: updates: only a higher number counts
+00:13 +66: a landing needs two signals, and a lost signal is never a landing
+00:13 +67: booking sites: airline names, a reference and several pages
+00:13 +68: every page of the app speaks the language that was chosen
+00:13 +69: doubles and flights that cannot both be true
+00:13 +70: the year of an old trip
+00:13 +71: words that were read from a photo
+00:13 +72: names on a ticket, however it is written
+00:13 +73: directions in the sky
+00:13 +74: the holy places in every language
+00:13 +75: a shared trip can be read again, without private things
+00:13 +76: passports are checked in time
+00:13 +77: a flight is stamped as soon as it has landed
+00:13 +78: seats
+00:14 +79: every measurement has its own unit
+00:14 +80: the languages know the same words and keep what is filled in
+00:14 +81: chess knows every move
+00:14 +82: the route service sees the area only
+00:14 +83: towns are found without internet
+00:15 +84: games
+00:15 +85: control tower: every airfield can be won, and nothing leaves its place
+tower BEY tall: won 12 of 12, best 6 of 6
+tower BEY wide: won 12 of 12, best 6 of 6
+tower ATH tall: won 10 of 12, best 9 of 9
+tower ATH wide: won 11 of 12, best 9 of 9
+tower CAI tall: won 12 of 12, best 11 of 11
+tower CAI wide: won 12 of 12, best 11 of 11
+tower YUL tall: won 9 of 12, best 12 of 12
+tower YUL wide: won 8 of 12, best 12 of 12
+tower SYD tall: won 4 of 12, best 13 of 13
+tower SYD wide: won 5 of 12, best 13 of 13
+tower LHR tall: won 8 of 12, best 16 of 16
+tower LHR wide: won 10 of 12, best 16 of 16
+tower KEF tall: won 6 of 12, best 16 of 16
+tower KEF wide: won 6 of 12, best 16 of 16
+tower JFK tall: won 7 of 12, best 20 of 20
+tower JFK wide: won 10 of 12, best 20 of 20
+00:15 +86: places in airports: a name, a sign and a colour for each, and gates in order
+places {cash: 33, customs: 3, duty: 41, exit: 176, food: 93, help: 5, lounge: 6, park: 20, pass: 5, pray: 5, taxi: 3, train: 5, water: 23, wc: 79, check: 5}
+00:15 +87: every way of Saint Paul can be sailed
+00:15 +88: a ship against the rocks
+00:15 +89: official flight data
+00:15 +90: the real app: one certificate everywhere, and a notice in every file
+00:15 +91: photographs of cities
+00:15 +92: every Scripture on the Prayers page is there in every language
+00:15 +93: every sound is there, and the mixer plays it to its end
+00:15 +94: a loop has no seam, and ends when it is asked to
+00:15 +95: the year is asked for only when the ticket hides it
+00:15 +96: names on the street map, in letters that can be read
+00:15 +97: the street map never comes closer than promised
+00:15 +98: (tearDownAll)
+00:16 +98: All tests passed!

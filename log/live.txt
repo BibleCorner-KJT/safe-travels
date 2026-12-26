@@ -1,0 +1,31 @@
+
+::group::✅ live services
+Jounieh to Beirut airport by car: (25, 31.357200000000002)
+Jounieh to Beirut airport by bike: (239, 58.4951)
+Jounieh to Beirut airport by foot: (781, 58.5077)
+ATH: 66 planes from adsb.lol, 66 with a type, 46 with a route, to ATH: 5; weather 11.0 rain wind 10 35
+YUL: 248 planes from adsb.lol, 245 with a type, 78 with a route, to YUL: 7; weather 4.0 cloudy wind 230 33
+LHR: 455 planes from adsb.lol, 452 with a type, 342 with a route, to LHR: 30; weather 8.0 rain wind 260 31
+speed planes 0 ms
+speed adsb.fi 382 ms, read 3 ms, 238971, 353 planes
+speed adsb.lol 525 ms, read 3 ms, 264824, 406 planes
+speed adsb.lol 190 ms, read 3 ms, 230608, 370 planes
+speed adsb.lol 574 ms, read 4 ms, 348857, 544 planes
+speed adsb.lol 126 ms, read 1 ms, 74111, 110 planes
+wide view: first planes after 417 ms, full after 1947 ms, 1675 planes
+phone, country: first 358 ms, full 358 ms, 90 planes
+phone, city: first 357 ms, full 357 ms, 56 planes
+after 45 s more: 2102 planes, problem: null
+by callsign: true
+by registration: true
+by radio code: true
+200 0 planes  {"photos":[{"id":"1999462","thumbnail":{"src":"https:\/\/t.plnspttrs.net\/29674\/1999462_e5062a4efb_t.jpg","size":{"width":200,"height":125}},"thumbnail_large":{"src":"https:\/\/t.plnspttrs.net\/29674\/1999462_e5062a4efb_280.jpg","size":{"width":448,"height":280}},"link":"https:\/\/www.planespotters.net\/photo\/1999462\/ei-rze-neos-boeing-737-8-max?utm_source=api","photographer":"Mart\u00edn Marre
+200 96 planes  {"ac":[ {"hex":"4cad7b","type":"adsb_icao","flight":"EIN38Y  ","r":"EI-NSB","t":"A20N","alt_baro":15775,"alt_geom":15650,"gs":359.3,"ias":248,"tas":308,"mach":0.500,"wd":249,"ws":61,"oat":-23,"tat":-11,"track":96.55,"track_rate":0.06,"roll":1.58,"mag_heading":101.07,"true_heading":101.78,"baro_rate":-1536,"geom_rate":-1408,"squawk":"5141","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_al
+200 100 planes  {"ac":[ {"hex":"4cad7b","type":"adsb_icao","flight":"EIN38Y  ","r":"EI-NSB","t":"A20N","desc":"AIRBUS A-320neo","alt_baro":15725,"alt_geom":15600,"gs":359.3,"ias":248,"tas":308,"mach":0.500,"wd":248,"ws":61,"oat":-23,"tat":-11,"track":96.55,"track_rate":0.06,"roll":1.58,"mag_heading":101.25,"true_heading":101.96,"baro_rate":-1472,"geom_rate":-1408,"squawk":"5141","emergency":"none","category":"A3"
+200 1 planes  {"ac":[ {"hex":"4cae05","type":"adsb_icao","flight":"NOS64ST ","r":"EI-RZE","t":"B38M","desc":"BOEING 737 MAX 8","alt_baro":35000,"alt_geom":34800,"gs":469.1,"ias":264,"mach":0.780,"track":122.64,"mag_heading":117.95,"true_heading":122.50,"baro_rate":-64,"geom_rate":0,"squawk":"1247","emergency":"none","category":"A3","nav_qnh":1013.6,"nav_altitude_mcp":35008,"nav_altitude_fms":35008,"nav_heading"
+ACA: 67 planes after 6014 ms, from -124 to -58 degrees; asked 3427 of 3427
+military: 0 planes after 6012 ms, from - degrees; asked 0 of 0
+::endgroup::
+
+🎉 1 test passed.
+live services 0 (for information)

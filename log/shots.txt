@@ -1,0 +1,205 @@
+
+::group::✅ Passing tests
+✅ map
+✅ map light
+✅ flight
+✅ airport
+✅ privacy
+✅ prayer
+✅ airport leaving
+✅ airport yul
+✅ filters
+✅ find
+✅ favourites
+✅ settings
+✅ airports
+✅ colourful map
+✅ colourful weather
+✅ world
+✅ africa
+✅ asia dark
+✅ airport map
+✅ airport gates
+✅ places inside an airport
+✅ gate
+✅ gate from the entrance
+✅ choose where you are
+✅ only the toilets
+✅ no filter again
+✅ a gate can be taken away, and brought back
+✅ the word at the bottom leaves after five seconds, or by its X
+✅ a wide window scrolls wherever the mouse is
+✅ the star of a trip, with and without a flight number
+✅ search in More finds the games
+✅ from passport control, which the map does not show
+✅ gate on the map
+✅ change
+✅ trips with a change
+✅ on board
+✅ history
+✅ home, no trip
+✅ home, tomorrow
+✅ home, at the airport
+✅ home, in the air
+✅ sky by day
+✅ sky by dusk
+✅ sky by night
+✅ sky to Jerusalem
+✅ sky away from Jerusalem
+✅ sky towards Jerusalem from Montreal
+✅ places of the sky view
+✅ the sky is not called empty before an answer came
+✅ sky to the moon
+✅ sky wide
+✅ names on a ticket
+✅ the year is asked for
+✅ timeline
+✅ ticket
+✅ passport
+✅ stamps
+✅ holy stamps
+✅ story
+✅ royal
+✅ midnight
+✅ pilgrim map
+✅ saint paul
+✅ pilgrim list
+✅ holy place
+✅ credits
+✅ menu
+✅ look
+✅ a new theme reaches every word on the screen
+✅ trips
+✅ trip
+✅ route
+✅ devices
+✅ planes
+✅ shapes
+✅ computer
+✅ small phone, large text
+✅ which airport
+✅ people
+✅ share
+✅ seats
+✅ doubles
+✅ a picture explained
+✅ facts
+✅ pin
+✅ on board, somebody else
+✅ large map
+✅ a step explained
+✅ chooser
+✅ seats, wide
+✅ seats, usual
+✅ journey, on the way
+✅ games
+✅ mosaics
+✅ mosaic
+✅ mosaic finished
+✅ tower list
+✅ tower Beirut
+✅ tower Athens
+✅ tower Cairo
+✅ tower Montreal
+✅ tower Sydney
+✅ tower London
+✅ tower Iceland
+✅ tower New York
+✅ tower wide
+✅ a tap opens an airfield, a finger leads a plane, and pause holds it
+✅ tower won
+✅ chess
+✅ road, allowed?
+✅ street map beirut
+✅ street map beirut-far
+✅ street map beirut-ar
+✅ street map athens
+✅ street map athens-local
+✅ street map, close
+✅ road before
+✅ road
+✅ new version
+✅ store map
+✅ store home
+✅ store sail
+✅ store tower
+✅ store gate
+✅ store sky
+✅ store way
+✅ store mosaic
+✅ paul
+✅ sail
+✅ sail short
+✅ sail storm
+✅ sail end
+✅ official key
+✅ official
+✅ real
+✅ real in Arabic
+✅ city credits
+✅ home royal
+✅ home one photo
+✅ trips page
+✅ holy in es
+✅ spots in es
+✅ way in es
+✅ sail end in es
+✅ key in es
+✅ games in es
+✅ road in es
+✅ home in es
+✅ more in es
+✅ settings in es
+✅ holy in fr
+✅ spots in fr
+✅ way in fr
+✅ sail end in fr
+✅ key in fr
+✅ games in fr
+✅ road in fr
+✅ home in fr
+✅ more in fr
+✅ settings in fr
+✅ holy in it
+✅ spots in it
+✅ way in it
+✅ sail end in it
+✅ key in it
+✅ games in it
+✅ road in it
+✅ home in it
+✅ more in it
+✅ settings in it
+✅ holy in de
+✅ spots in de
+✅ way in de
+✅ sail end in de
+✅ key in de
+✅ games in de
+✅ road in de
+✅ home in de
+✅ more in de
+✅ settings in de
+✅ holy in ar
+✅ spots in ar
+✅ way in ar
+✅ sail end in ar
+✅ key in ar
+✅ games in ar
+✅ road in ar
+✅ home in ar
+✅ more in ar
+✅ settings in ar
+✅ holy in el
+✅ spots in el
+✅ way in el
+✅ sail end in el
+✅ key in el
+✅ games in el
+✅ road in el
+✅ home in el
+✅ more in el
+✅ settings in el
+::endgroup::
+
+🎉 200 tests passed.
